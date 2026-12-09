@@ -40,6 +40,7 @@ As per the current release, POST APIs End points are provided to add or update t
 * Workflow Equipment
 * Workflow Facility
 * Workflow Person
+* Workorder
  
 POST requests to these endpoints should be formatted in JSON.
 
@@ -2664,6 +2665,106 @@ IRestResponse response = client.Execute(request);
     "errorMessage" : [
 	 "Workflow Person Id : 0, Error: An error occurred while saving the entity changes. See the inner exception for details "
 	]
+}
+
+```
+
+### 28. Workorder Table 
+
+This section outlines the process of adding new entries or modifying existing records within the Workorder table using the dedicated API endpoint.
+
+**Workorder POST Endpoint**
+
+`POST` /actsapi/v1/workorder
+
+> Example Request & JSON Input Body 
+
+```javascript
+var request = require("request");
+
+var options = { method: 'POST',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/workorder',
+  headers: { 'content-type': 'application/json' },
+  body:
+      [
+        {
+          "workorderId": "number",
+          "personId": "number",
+          "workorderTypeId": "number",
+          "workorderStatusId": "number",
+          "workorderName": "string",
+          "createDate": "2024-01-03T08:16:24.155Z",
+          "dueDate": "2024-01-03T08:16:24.155Z",
+          "description": "string",
+          "generateTaskInd": "string",
+          "taskCloseWorkorderStatusId": "number",
+          "trackingNumber": "string",
+          "vendorId": "number",
+          "externalIdentifier": "string",
+          "comments": "string"
+        }
+  ],
+  json: true };
+
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/workorder");
+var request = new RestRequest(Method.POST);
+request.AddHeader("content-type", "application/json");
+request.AddParameter("application/json", "[{\"workorderId\":\"number\",\"personId\":\"number\",\"workorderTypeId\":\"number\",\"workorderStatusId\":\"number\",\"workorderName\":\"string\",\"createDate\":\"2024-01-03T08:16:24.155Z\",\"dueDate\":\"2024-01-03T08:16:24.155Z\",\"description\":\"string\",\"generateTaskInd\":\"string\",\"taskCloseWorkorderStatusId\":\"number\",\"trackingNumber\":\"string\",\"vendorId\":\"number\",\"externalIdentifier\":\"string\",\"comments\":\"string\"}]", ParameterType.RequestBody);
+IRestResponse response = client.Execute(request);
+```
+
+> Input JSON Body 
+
+```json
+[
+  {
+    "workorderId": "number",
+    "personId": "number",
+    "workorderTypeId": "number",
+    "workorderStatusId": "number",
+    "workorderName": "string",
+    "createDate": "2024-01-03T08:16:24.155Z",
+    "dueDate": "2024-01-03T08:16:24.155Z",
+    "description": "string",
+    "generateTaskInd": "string",
+    "taskCloseWorkorderStatusId": "number",
+    "trackingNumber": "string",
+    "vendorId": "number",
+    "externalIdentifier": "string",
+    "comments": "string"
+  }
+]
+```
+> Example Response
+
+```json
+{
+	"insertedRowCount" : 2, 
+	"updatedRowCount" : 3,
+	"failureCount" : 0,
+	"errorMessage" : []
+}
+```
+
+> Example Output For When Data Get's Failed To Insert or Update
+
+```json
+{
+    "insertedRowCount": 0,
+    "updatedRowCount": 0,
+    "failureCount": 1,
+    "errorMessage": [
+        "WorkorderId: 999 does not exist"
+    ]
 }
 
 ```

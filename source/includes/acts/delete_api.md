@@ -21,6 +21,7 @@ As per the current release, DELETE APIs End points are provided to delete from t
 * Requirement
 * Requirement Limit
 * Requirement Person
+* Workorder
 
 DELETE requests to these endpoints should be formatted in JSON.
 
@@ -883,4 +884,61 @@ IRestResponse response = client.Execute(request);
   "errorMessage" : []
 }
 
+```
+
+### 16. Workorder Table 
+
+This section guides you through the process of removing/deleting the existing records from the Workorder table using the designated API endpoint.
+
+**Workorder DELETE endpoint**
+
+`DELETE` /actsapi/v1/workorder
+
+> Example Request & JSON Input Body 
+
+```javascript
+var request = require("request");
+
+var options = { method: 'DELETE',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/workorder',
+  headers: { 'content-type': 'application/json' },
+  body:
+   { 
+    [workorderId1, workorderId2, workorderId3....]
+      },
+  json: true };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/workorder");
+var request = new RestRequest(Method.DELETE);
+request.AddHeader("content-type", "application/json");
+request.AddParameter("application/json", "{\r\n    [workorderId1, workorderId2, workorderId3....] \r\n}", ParameterType.RequestBody);
+IRestResponse response = client.Execute(request);
+```
+> Input JSON Body
+
+```json
+
+  {
+    [workorderId1, workorderId2, workorderId3....]
+  }
+
+```
+> Example Response
+
+```json
+{
+  "deletedRowCount": 1,
+  "notFoundCount": 0,
+  "failureCount": 0,
+  "errorMessage" : []
+}
 ```
