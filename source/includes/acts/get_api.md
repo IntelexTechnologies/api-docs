@@ -43,6 +43,7 @@ As per the current release, GET APIs End points are provided to fetch from the f
 * Workflow Question
 * Workflow Question Category
 * Workflow Type
+* Workorder
 
 ### 1. Analysis Table
 
@@ -3109,3 +3110,82 @@ workflowTypes | string | Workflow Types are the assigned values for the type of 
 
 
 
+
+### 40. Workorder Table
+
+This section outlines the process of retrieving data from the Workorder table using the dedicated API endpoint. The endpoint facilitates the retrieval of all data from the Workorder table or enables the selection of specific information by including Workorder Ids, Workorder Type Ids, Workorder Status Ids, Person Ids, and date ranges. Additionally, the Workorder endpoint supports pagination to effectively manage larger datasets.
+
+> Example Request
+
+```javascript
+var request = require("request");
+
+var options = { method: 'GET',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/workorder' };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/workorder");
+var request = new RestRequest(Method.GET);
+IRestResponse response = client.Execute(request);
+```
+
+> Response Schema
+
+```json
+{
+    "currentPage": 1,
+    "totalPages": 3,
+    "currentPageSize": 500,
+    "maxAPIPageSize": 500,
+    "totalCount": 1346,
+    "hasPrevious": false,
+    "hasNext": true,
+    "data": [
+        {
+            "workorderId": "number",
+            "personId": "number",
+            "workorderTypeId": "number",
+            "workorderStatusId": "number",
+            "workorderName": "string",
+            "createDate": "2024-01-15T00:00:00",
+            "dueDate": "2024-01-15T00:00:00",
+            "description": "string",
+            "generateTaskInd": "string",
+            "taskCloseWorkorderStatusId": "number",
+            "trackingNumber": "string",
+            "vendorId": "number",
+            "lastModifiedDate": "2024-01-15T00:00:00",
+            "externalIdentifier": "string",
+            "comments": "string"
+        }
+    ]
+}
+```
+
+**API Endpoints**
+
+`GET` /actsapi/v1/workorder
+
+**Query parameters**
+
+Attribute | Type | Description
+--------- | ---- | -----------
+PageNumber | int | Page number of the results to fetch.
+PageSize | int | The number of results per page
+workorderIds | int | Workorder ID is the unique identifier for this workorder record
+workorderTypeIds | int | Workorder Type ID is the unique identifier of the associated workorder type
+workorderStatusIds | int | Workorder Status ID is the unique identifier of the associated workorder status
+personIds | int | Person ID is the unique identifier of the associated person
+trackingNumbers | string | Tracking Number is the tracking number assigned to the workorder
+createStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
+createEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
+dueStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
+dueEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
+externalIdentifier | string | External Identifier is a unique identifier for this record to an external data system
