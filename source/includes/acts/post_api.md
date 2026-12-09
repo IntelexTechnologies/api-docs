@@ -27,6 +27,7 @@ As per the current release, POST APIs End points are provided to add or update t
 * Facility
 * Facility Analysis
 * Facility Attribute
+* Facility Location
 * Facility Regulation
 * Job
 * Operation
@@ -1424,7 +1425,87 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 15. Facility Regulation Table 
+### 15. Facility Location Table
+
+This section outlines the process of adding new entries or modifying existing records within the Facility Location table using the dedicated API endpoint.
+
+**Facility Location POST Endpoint**
+
+`POST` /actsapi/v1/facilitylocation
+
+> Example Request & JSON Input Body
+
+```javascript
+var request = require("request");
+
+var options = { method: 'POST',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/facilitylocation',
+  headers: { 'content-type': 'application/json' },
+  body:
+      [
+        {
+          "facilityLocationId": "number",
+          "facilityId": "number",
+          "locationId": "number",
+          "externalIdentifier": "string"
+        }
+  ],
+  json: true };
+
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/facilitylocation");
+var request = new RestRequest(Method.POST);
+request.AddHeader("content-type", "application/json");
+request.AddParameter("application/json", "[{\"facilityLocationId\":\"number\",\"facilityId\":\"number\",\"locationId\":\"number\",\"externalIdentifier\":\"string\"}]", ParameterType.RequestBody);
+IRestResponse response = client.Execute(request);
+```
+
+> Input JSON Body
+
+```json
+[
+  {
+    "facilityLocationId": "number",
+    "facilityId": "number",
+    "locationId": "number",
+    "externalIdentifier": "string"
+  }
+]
+```
+> Example Response
+
+```json
+{
+	"insertedRowCount" : 2,
+	"updatedRowCount" : 3,
+	"failureCount" : 0,
+	"errorMessage" : []
+}
+```
+
+> Example Output For When Data Get's Failed To Insert or Update
+
+```json
+{
+    "insertedRowCount": 0,
+    "updatedRowCount": 0,
+    "failureCount": 1,
+    "errorMessage": [
+        "FacilityLocationId: 999 does not exist"
+    ]
+}
+
+```
+
+### 16. Facility Regulation Table 
 
 This section guides you through the process of modifying existing Facility Regulation records or adding new entries to the Facility Regulation table using the designated API endpoint. For inserting a new record, please pass the primary key field FacilityRegulationId as 0 in the request body.
 
@@ -1513,7 +1594,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 16. Job Run
+### 17. Job Run
 
 This section outlines how to trigger a job run for Batch Job, Data Import Job, or Data Export Job using the designated API endpoint. The endpoint sets run_now_ind = Yes for a job for a specified tenant and returns a response indicating whether the job record was successfully updated.
 
@@ -1586,7 +1667,7 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 17. Operation Table 
+### 18. Operation Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Operation table using the dedicated API endpoint.
 
@@ -1699,7 +1780,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 18. Regulation Table 
+### 19. Regulation Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Regulation table using the dedicated API endpoint.
 
@@ -1808,7 +1889,7 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 19. Regulation Attribute Table 
+### 20. Regulation Attribute Table 
 
 This section guides you through the process of modifying existing Regulation Attribute records or adding new entries to the Regulation Attribute table using the designated API endpoint. For inserting a new record, please pass the primary key field RegulationAttributeId as 0 in the request body.
 
@@ -1895,7 +1976,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 20. Requirement Table 
+### 21. Requirement Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Requirement table using the dedicated API endpoint.
 
@@ -2019,7 +2100,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 21. Requirement Limit Table 
+### 22. Requirement Limit Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Requirement Limit table using the dedicated API endpoint.
 
@@ -2136,7 +2217,7 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 22. Requirement Person Table 
+### 23. Requirement Person Table 
 
 This section guides you through the process of modifying existing Requirement Person records or adding new entries to the Requirement Person table using the designated API endpoint. For inserting a new record, please pass the primary key field RequirementPersonId as 0 in the request body.
 
@@ -2229,7 +2310,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 23. Workflow Table 
+### 24. Workflow Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow table using the dedicated API endpoint.
 
@@ -2315,7 +2396,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 24. Workflow Answer Table 
+### 25. Workflow Answer Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow Answer table using the dedicated API endpoint.
 
@@ -2409,7 +2490,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 25. Workflow Equipment Table 
+### 26. Workflow Equipment Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow Equipment table using the dedicated API endpoint.
 
@@ -2495,7 +2576,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 26. Workflow Facility Table 
+### 27. Workflow Facility Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow Facility table using the dedicated API endpoint.
 
@@ -2582,7 +2663,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 27. Workflow Person Table 
+### 28. Workflow Person Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow Person table using the dedicated API endpoint.
 
@@ -2669,7 +2750,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 28. Workorder Table 
+### 29. Workorder Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workorder table using the dedicated API endpoint.
 
