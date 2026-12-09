@@ -23,6 +23,7 @@ As per the current release, GET APIs End points are provided to fetch from the f
 * Facility
 * Facility Analysis
 * Facility Attribute
+* Facility Location
 * Facility Regulation
 * Operation
 * Operation Type
@@ -1536,7 +1537,69 @@ externalidentifier | string | External Identifier a unique identifier for this r
 comments | string | Comments any comments associated with this record
 
 
-### 20. Facility Regulation Table
+### 20. Facility Location Table
+
+This section outlines the process of retrieving data from the Facility Location table using the dedicated API endpoint. The endpoint facilitates the retrieval of all data from the Facility Location table or enables the selection of specific information by including Facility Ids, Location Ids, and External Identifiers. Additionally, the Facility Location endpoint supports pagination to effectively manage larger datasets.
+
+> Example Request
+
+```javascript
+var request = require("request");
+
+var options = { method: 'GET',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/facilitylocation' };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/facilitylocation");
+var request = new RestRequest(Method.GET);
+IRestResponse response = client.Execute(request);
+```
+
+> Response Schema
+
+```json
+{
+    "currentPage": 1,
+    "totalPages": 3,
+    "currentPageSize": 500,
+    "maxAPIPageSize": 500,
+    "totalCount": 1346,
+    "hasPrevious": false,
+    "hasNext": true,
+    "data": [
+        {
+            "facilityLocationId": "number",
+            "facilityId": "number",
+            "locationId": "number",
+            "externalIdentifier": "string",
+            "lastModifiedDate": "2024-01-15T00:00:00"
+        }
+    ]
+}
+```
+
+**API Endpoints**
+
+`GET` /actsapi/v1/facilitylocation
+
+**Query parameters**
+
+Attribute | Type | Description
+--------- | ---- | -----------
+PageNumber | int | Page number of the results to fetch.
+PageSize | int | The number of results per page
+facilityIds | int | Facility ID is the unique identifier of the associated facility
+locationIds | int | Location ID is the unique identifier of the associated location
+externalIdentifier | string | External Identifier is a unique identifier for this record to an external data system
+
+### 21. Facility Regulation Table
 
 This section outlines the process of retrieving data from the Facility Regulation table using the dedicated API endpoint. The endpoint facilitates the retrieval of all data from the Facility Regulation table or enables the selection of specific information by including Facility Regulation Ids, Facility Ids, Regulation Ids, and date ranges. Additionally, the Facility Regulation endpoint supports pagination to effectively manage larger datasets.
 
@@ -1608,7 +1671,7 @@ inactiveStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - E
 inactiveEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 externalIdentifier | string | External Identifier is a unique identifier for this record to an external data system
 
-### 21. Operation Table
+### 22. Operation Table
 
 All data from the Operation table will be returned from the endpoint below. You can optionally fetch specific data by including the operation Ids, operation type Ids, emission type Ids, emission category Ids, unit Ids, equipment Ids, last modified start date and last modified end date. The Operation endpoint supports pagination.
 
@@ -1691,7 +1754,7 @@ lastModifiedStartDate | string | Date time format "yyyy/mm/dd T hours:min:secZ -
 lastModifiedEndDate | string | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 
 
-### 22. Operation Type Table
+### 23. Operation Type Table
 
 All data from the Operation Type table will be returned from the endpoint below. You can optionally fetch specific data by including the operation type ids, operation types . The Operation Type endpoint supports pagination.
 
@@ -1758,7 +1821,7 @@ PageSize | int | The number of results per page
 operationTypeIDs | int | The unique identifier for this operation type record
 operationTypes | int | The type of operational data
 
-### 23. Person Table
+### 24. Person Table
 
 This section outlines the process of retrieving data from the Person table using the dedicated API endpoint. The endpoint facilitates the retrieval of all data from the Person table or enables the selection of specific information by including Person Ids, Person Type Ids, Person Status Ids, and name filters. Additionally, the Person endpoint supports pagination to effectively manage larger datasets.
 
@@ -1852,7 +1915,7 @@ inactiveStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - E
 inactiveEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 externalIdentifier | string | External Identifier is a unique identifier for this record to an external data system
 
-### 24. Query Results
+### 25. Query Results
 
 The QueryResults API end point will allow the user to run the views saved in Query view tables and returns the dynamic results based on the specific query view id value. The QueryResults endpoint supports pagination.
 Request must contain exactly one single queryViewId as a query parameter.
@@ -1938,7 +2001,7 @@ PageNumber | int | No | Page number of the results to fetch.
 PageSize | int | No | The number of results per page
 queryViewId | int | Yes | The unique identifier for this query view record
 
-### 25. Regulation Table
+### 26. Regulation Table
 This section elaborates on how to obtain data from the Regulation table using the designated API endpoint. The endpoint allows you to retrieve all data from the Regulation table or selectively acquire information by providing the Regulation ID. Moreover, the Regulation endpoint features pagination to facilitate efficient management of substantial datasets.
 
 > Example Request
@@ -2037,7 +2100,7 @@ inactiveStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - E
 inactiveEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 
 
-### 26. Regulation Attribute Table
+### 27. Regulation Attribute Table
 
 This section outlines the process of retrieving data from the Regulation Attribute table using the dedicated API endpoint. The endpoint facilitates the retrieval of all data from the Regulation Attribute table or enables the selection of specific information by including Regulation Attribute Ids, Regulation Ids, Attribute Type Ids, and date ranges. Additionally, the Regulation Attribute endpoint supports pagination to effectively manage larger datasets.
 
@@ -2105,7 +2168,7 @@ lastModifiedStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ
 lastModifiedEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 externalIdentifier | string | External Identifier is a unique identifier for this record to an external data system
 
-### 27. Regulation Type Table
+### 28. Regulation Type Table
 This section elaborates on how to obtain data from the Regulation Type table using the designated API endpoint. The endpoint allows you to retrieve all data from the Regulation Type table or selectively acquire information by providing the Regulation Type ID. Moreover, the Regulation Type endpoint features pagination to facilitate efficient management of substantial datasets.
 
 > Example Request
@@ -2186,7 +2249,7 @@ externalIdentifier| string | External Identifier is a unique identifier for this
 lastModifiedStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 lastModifiedEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 
-### 28. Requirement Table
+### 29. Requirement Table
 This section elaborates on how to obtain data from the Requirement table using the designated API endpoint. The endpoint allows you to retrieve all data from the Requirement table or selectively acquire information by providing the Requirement ID. Moreover, the Requirement endpoint features pagination to facilitate efficient management of substantial datasets.
 
 > Example Request
@@ -2279,7 +2342,7 @@ activeEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 
 inactiveStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 inactiveEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 
-### 29. Requirement Limit Table
+### 30. Requirement Limit Table
 This section elaborates on how to obtain data from the Requirement Limit table using the designated API endpoint. The endpoint allows you to retrieve all data from the Requirement Limit table or selectively acquire information by providing the Requirement Limit ID. Moreover, the Requirement Limit endpoint features pagination to facilitate efficient management of substantial datasets.
 
 > Example Request
@@ -2374,7 +2437,7 @@ activeEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 
 inactiveStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 inactiveEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 
-### 30. Requirement Person Table
+### 31. Requirement Person Table
 
 This section outlines the process of retrieving data from the Requirement Person table using the dedicated API endpoint. The endpoint facilitates the retrieval of all data from the Requirement Person table or enables the selection of specific information by including Requirement Person Ids, Requirement Ids, Person Ids, Task Person Type Ids, and date ranges. Additionally, the Requirement Person endpoint supports pagination to effectively manage larger datasets.
 
@@ -2450,7 +2513,7 @@ inactiveStartDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - E
 inactiveEndDate | datetime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 externalIdentifier | string | External Identifier is a unique identifier for this record to an external data system
 
-### 31. Unit Table
+### 32. Unit Table
 
 This section outlines how to retrieve data from the Unit table using the provided endpoint. You have the flexibility to fetch specific data by including unit Ids, unit type Ids, and units. The Unit type endpoint also supports pagination for managing large datasets effectively.
 
@@ -2518,7 +2581,7 @@ unitIds | int | Unit ID is one of the unique identifier for this Unit record
 unitTypeIds | int | Unit Type Ids is the unique identifier of the associated unit type
 units | string | Units is one of the filter option and the parameter is for the Name of the Unit
 
-### 32. Workflow Table
+### 33. Workflow Table
 
 This section outlines how to retrieve data from the Workflow table using the provided endpoint. You have the flexibility to fetch specific data by including workflow Ids, workflow type Ids, workflow date for both start date and end date along with the last modified date. The workflow endpoint also supports pagination for managing large datasets effectively.
 
@@ -2588,7 +2651,7 @@ lastModifiedEndDate | dateTime | Date time format "yyyy/mm/dd T hours:min:secZ -
 externalIdentifier | string | External Identifier a unique identifier for this record to an external data system
 
 
-### 33. Workflow Answer Table
+### 34. Workflow Answer Table
 
 This section outlines how to retrieve data from the Workflow Answer table using the provided endpoint. You have the flexibility to fetch specific data by including workflow Answer Ids, workflow Ids, workflow question Ids, category Answer Index, category Revision Index, question Answer Index, question Revision Index, workflow Answer, lastModifiedStartDate and lastModifiedEndDate. The Workflow Answer endpoint also supports pagination for managing large datasets effectively.
 
@@ -2666,7 +2729,7 @@ workflowAnswer | string | Wokflow Answer is the answer to the question..
 lastModifiedStartDate | dateTime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 lastModifiedEndDate | dateTime | Date time format "yyyy/mm/dd T hours:min:secZ - Ex : 2017-02-13T22:15:30Z"
 
-### 34. Workflow Equipment Table
+### 35. Workflow Equipment Table
 
 This section outlines how to retrieve data from the Workflow Equipment table using the provided endpoint. Equipment workflows are typically labeled Inspection. You have the flexibility to fetch specific data by including workflow Equipment Ids, workflow Ids, and Equipment Ids. The Workflow Equipment endpoint also supports pagination for managing large datasets effectively.
 
@@ -2731,7 +2794,7 @@ workflowEquipmentIds | int | Workflow Equipment ID is the unique identifier for 
 workflowIds | int | Workflow Ids is the unique identifier of the associated workflow.
 equipmentIds | string | Equipment IDs are the unique identifier of the associated equipment.
 
-### 35. Workflow Facility Table
+### 36. Workflow Facility Table
 
 This section outlines how to retrieve data from the Workflow Facility table using the provided endpoint. Facility workflows are typically labeled Inspection. You have the flexibility to fetch specific data by including workflow Facility Ids, workflow Ids and facility Ids. The Workflow Facility endpoint also supports pagination for managing large datasets effectively.
 
@@ -2798,7 +2861,7 @@ facilityIds | int | Facility IDs are the unique identifier for the associated fa
 
 
 
-### 36. Workflow Person Table
+### 37. Workflow Person Table
 
 This section outlines how to retrieve data from the Workflow Person table using the provided endpoint. You have the flexibility to fetch specific data by including workflow person Ids, workflow Ids and person Ids. The Unit type endpoint also supports pagination for managing large datasets effectively.
 
@@ -2863,7 +2926,7 @@ workflowPersonIds | int | Workflow Person ID is the unique identifier for the as
 workflowIds | int | Workflow IDs are the unique identifier for workflows (the named form or workflow type+date completed).
 personIds | int | Person IDs are the assigned values for associated person(s) and can be used as a filter.
 
-### 37. Workflow Question Table
+### 38. Workflow Question Table
 
 This section outlines how to retrieve data from the Workflow Question table using the provided endpoint. You have the flexibility to fetch specific data by including workflow Question Ids, workflow question categoy Ids, data type Ids, required Inds and questions. The Workflow Question endpoint also supports pagination for managing large datasets effectively.
 
@@ -2956,7 +3019,7 @@ dataTypeIds | int | Data Type IDs are the unique identifiers for the associated 
 requiredInds | string | Required Inds is the value if an answer is required before saving the form.
 questions | string | Questions are the question content values included on the form.
 
-### 38. Workflow Question Category Table
+### 39. Workflow Question Category Table
 
 This section outlines how to retrieve data from the Workflow Question Category table using the provided endpoint. You have the flexibility to fetch specific data by including workflow question category Ids, workflow type Ids and workflow question category. The Workflow Question Category endpoint also supports pagination for managing large datasets effectively.
 
@@ -3034,7 +3097,7 @@ workflowTypeIds | int | Workflow Type IDs are the unique identifiers for the ass
 workflow question category | string | Workflow Question Category is the category of the form type.
 
 
-### 39. Workflow Type Table
+### 40. Workflow Type Table
 
 This section outlines how to retrieve data from the Workflow Type table using the provided endpoint. You have the flexibility to fetch specific data by including workflow Ids, workflow type Ids, and workflows. The Unit type endpoint also supports pagination for managing large datasets effectively.
 
@@ -3111,7 +3174,7 @@ workflowTypes | string | Workflow Types are the assigned values for the type of 
 
 
 
-### 40. Workorder Table
+### 41. Workorder Table
 
 This section outlines the process of retrieving data from the Workorder table using the dedicated API endpoint. The endpoint facilitates the retrieval of all data from the Workorder table or enables the selection of specific information by including Workorder Ids, Workorder Type Ids, Workorder Status Ids, Person Ids, and date ranges. Additionally, the Workorder endpoint supports pagination to effectively manage larger datasets.
 
