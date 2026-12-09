@@ -27,8 +27,11 @@ As per the current release, POST APIs End points are provided to add or update t
 * Facility
 * Facility Analysis
 * Facility Attribute
+* Facility Location
 * Facility Regulation
+* File Attachment
 * Job
+* Location
 * Operation
 * Regulation
 * Regulation Attribute
@@ -1423,7 +1426,87 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 15. Facility Regulation Table 
+### 15. Facility Location Table
+
+This section outlines the process of adding new entries or modifying existing records within the Facility Location table using the dedicated API endpoint.
+
+**Facility Location POST Endpoint**
+
+`POST` /actsapi/v1/facilitylocation
+
+> Example Request & JSON Input Body
+
+```javascript
+var request = require("request");
+
+var options = { method: 'POST',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/facilitylocation',
+  headers: { 'content-type': 'application/json' },
+  body:
+      [
+        {
+          "facilityLocationId": "number",
+          "facilityId": "number",
+          "locationId": "number",
+          "externalIdentifier": "string"
+        }
+  ],
+  json: true };
+
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/facilitylocation");
+var request = new RestRequest(Method.POST);
+request.AddHeader("content-type", "application/json");
+request.AddParameter("application/json", "[{\"facilityLocationId\":\"number\",\"facilityId\":\"number\",\"locationId\":\"number\",\"externalIdentifier\":\"string\"}]", ParameterType.RequestBody);
+IRestResponse response = client.Execute(request);
+```
+
+> Input JSON Body
+
+```json
+[
+  {
+    "facilityLocationId": "number",
+    "facilityId": "number",
+    "locationId": "number",
+    "externalIdentifier": "string"
+  }
+]
+```
+> Example Response
+
+```json
+{
+	"insertedRowCount" : 2,
+	"updatedRowCount" : 3,
+	"failureCount" : 0,
+	"errorMessage" : []
+}
+```
+
+> Example Output For When Data Get's Failed To Insert or Update
+
+```json
+{
+    "insertedRowCount": 0,
+    "updatedRowCount": 0,
+    "failureCount": 1,
+    "errorMessage": [
+        "FacilityLocationId: 999 does not exist"
+    ]
+}
+
+```
+
+### 16. Facility Regulation Table 
 
 This section guides you through the process of modifying existing Facility Regulation records or adding new entries to the Facility Regulation table using the designated API endpoint. For inserting a new record, please pass the primary key field FacilityRegulationId as 0 in the request body.
 
@@ -1512,7 +1595,86 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 16. Job Run
+### 17. File Attachment Table 
+
+This section outlines the process of adding new entries or modifying existing records within the File Attachment table using the dedicated API endpoint. The request is sent as multipart/form-data: the records go in a text part named items as a JSON array, and the file for the record at index N goes in a part named file_N (file_0 for the first record). A record can be sent without a file, and a request with no files can also be sent as a plain application/json array.
+
+**File Attachment POST Endpoint**
+
+`POST` /actsapi/v1/fileattachment
+
+> Example Request & Multipart Body 
+
+```javascript
+var request = require("request");
+var fs = require("fs");
+
+var options = { method: 'POST',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/fileattachment',
+  formData:
+   { items: '[{"fileAttachmentId":"number","fileAttachmentName":"string","fileAttachmentTypeId":"number","fileAttachmentStatusId":"number","documentDate":"2024-01-03T08:16:24.155Z","attachDate":"2024-01-03T08:16:24.155Z","externalLocation":"string","externalIdentifier":"string","comments":"string"}]',
+     file_0:
+      { value: fs.createReadStream("C:\\Document.docx"),
+        options: { filename: 'Document.docx', contentType: null } } } };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/fileattachment");
+var request = new RestRequest(Method.POST);
+request.AddParameter("items", "[{\"fileAttachmentId\":\"number\",\"fileAttachmentName\":\"string\",\"fileAttachmentTypeId\":\"number\",\"fileAttachmentStatusId\":\"number\",\"documentDate\":\"2024-01-03T08:16:24.155Z\",\"attachDate\":\"2024-01-03T08:16:24.155Z\",\"externalLocation\":\"string\",\"externalIdentifier\":\"string\",\"comments\":\"string\"}]");
+request.AddFile("file_0", "C:\\Document.docx");
+IRestResponse response = client.Execute(request);
+```
+
+> Input JSON Body (items part)
+
+```json
+[
+  {
+    "fileAttachmentId": "number",
+    "fileAttachmentName": "string",
+    "fileAttachmentTypeId": "number",
+    "fileAttachmentStatusId": "number",
+    "documentDate": "2024-01-03T08:16:24.155Z",
+    "attachDate": "2024-01-03T08:16:24.155Z",
+    "externalLocation": "string",
+    "externalIdentifier": "string",
+    "comments": "string"
+  }
+]
+```
+> Example Response
+
+```json
+{
+	"insertedRowCount" : 2, 
+	"updatedRowCount" : 3,
+	"failureCount" : 0,
+	"errorMessage" : []
+}
+```
+
+> Example Output For When Data Get's Failed To Insert or Update
+
+```json
+{
+    "insertedRowCount": 0,
+    "updatedRowCount": 0,
+    "failureCount": 1,
+    "errorMessage": [
+        "FileAttachmentId: 999 does not exist"
+    ]
+}
+
+```
+
+### 18. Job Run
 
 This section outlines how to trigger a job run for Batch Job, Data Import Job, or Data Export Job using the designated API endpoint. The endpoint sets run_now_ind = Yes for a job for a specified tenant and returns a response indicating whether the job record was successfully updated.
 
@@ -1585,7 +1747,109 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 17. Operation Table 
+### 19. Location Table
+
+This section outlines the process of adding new entries or modifying existing records within the Location table using the dedicated API endpoint.
+
+**Location POST Endpoint**
+
+`POST` /actsapi/v1/location
+
+> Example Request & JSON Input Body
+
+```javascript
+var request = require("request");
+
+var options = { method: 'POST',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/location',
+  headers: { 'content-type': 'application/json' },
+  body:
+      [
+        {
+          "locationId": "number",
+          "locationTypeId": "number",
+          "latitude": "number",
+          "longitude": "number",
+          "altitude": "number",
+          "unitId": "number",
+          "mapDatumId": "number",
+          "quarter": "string",
+          "section": "string",
+          "township": "string",
+          "rnge": "string",
+          "activeDate": "2024-01-03T08:16:24.155Z",
+          "inactiveDate": "2024-01-03T08:16:24.155Z",
+          "externalIdentifier": "string",
+          "comments": "string"
+        }
+  ],
+  json: true };
+
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/location");
+var request = new RestRequest(Method.POST);
+request.AddHeader("content-type", "application/json");
+request.AddParameter("application/json", "[{\"locationId\":\"number\",\"locationTypeId\":\"number\",\"latitude\":\"number\",\"longitude\":\"number\",\"altitude\":\"number\",\"unitId\":\"number\",\"mapDatumId\":\"number\",\"quarter\":\"string\",\"section\":\"string\",\"township\":\"string\",\"rnge\":\"string\",\"activeDate\":\"2024-01-03T08:16:24.155Z\",\"inactiveDate\":\"2024-01-03T08:16:24.155Z\",\"externalIdentifier\":\"string\",\"comments\":\"string\"}]", ParameterType.RequestBody);
+IRestResponse response = client.Execute(request);
+```
+
+> Input JSON Body
+
+```json
+[
+  {
+    "locationId": "number",
+    "locationTypeId": "number",
+    "latitude": "number",
+    "longitude": "number",
+    "altitude": "number",
+    "unitId": "number",
+    "mapDatumId": "number",
+    "quarter": "string",
+    "section": "string",
+    "township": "string",
+    "rnge": "string",
+    "activeDate": "2024-01-03T08:16:24.155Z",
+    "inactiveDate": "2024-01-03T08:16:24.155Z",
+    "externalIdentifier": "string",
+    "comments": "string"
+  }
+]
+```
+> Example Response
+
+```json
+{
+	"insertedRowCount" : 2,
+	"updatedRowCount" : 3,
+	"failureCount" : 0,
+	"errorMessage" : []
+}
+```
+
+> Example Output For When Data Get's Failed To Insert or Update
+
+```json
+{
+    "insertedRowCount": 0,
+    "updatedRowCount": 0,
+    "failureCount": 1,
+    "errorMessage": [
+        "LocationId: 999 does not exist"
+    ]
+}
+
+```
+
+### 20. Operation Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Operation table using the dedicated API endpoint.
 
@@ -1698,7 +1962,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 18. Regulation Table 
+### 21. Regulation Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Regulation table using the dedicated API endpoint.
 
@@ -1807,7 +2071,7 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 19. Regulation Attribute Table 
+### 22. Regulation Attribute Table 
 
 This section guides you through the process of modifying existing Regulation Attribute records or adding new entries to the Regulation Attribute table using the designated API endpoint. For inserting a new record, please pass the primary key field RegulationAttributeId as 0 in the request body.
 
@@ -1894,7 +2158,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 20. Requirement Table 
+### 23. Requirement Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Requirement table using the dedicated API endpoint.
 
@@ -2018,7 +2282,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 21. Requirement Limit Table 
+### 24. Requirement Limit Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Requirement Limit table using the dedicated API endpoint.
 
@@ -2135,7 +2399,7 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 22. Requirement Person Table 
+### 25. Requirement Person Table 
 
 This section guides you through the process of modifying existing Requirement Person records or adding new entries to the Requirement Person table using the designated API endpoint. For inserting a new record, please pass the primary key field RequirementPersonId as 0 in the request body.
 
@@ -2228,7 +2492,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 23. Workflow Table 
+### 26. Workflow Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow table using the dedicated API endpoint.
 
@@ -2314,7 +2578,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 24. Workflow Answer Table 
+### 27. Workflow Answer Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow Answer table using the dedicated API endpoint.
 
@@ -2408,7 +2672,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 25. Workflow Equipment Table 
+### 28. Workflow Equipment Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow Equipment table using the dedicated API endpoint.
 
@@ -2494,7 +2758,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 26. Workflow Facility Table 
+### 29. Workflow Facility Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow Facility table using the dedicated API endpoint.
 
@@ -2581,7 +2845,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 27. Workflow Person Table 
+### 30. Workflow Person Table 
 
 This section outlines the process of adding new entries or modifying existing records within the Workflow Person table using the dedicated API endpoint.
 
