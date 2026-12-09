@@ -16,6 +16,7 @@ As per the current release, DELETE APIs End points are provided to delete from t
 * Facility Analysis
 * Facility Location
 * Facility Regulation
+* File Attachment
 * Operation
 * Regulation
 * Regulation Attribute
@@ -608,7 +609,64 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 11. Operation Table 
+### 11. File Attachment Table
+
+This section guides you through the process of removing/deleting the existing records from the File Attachment table using the designated API endpoint.
+
+**File Attachment DELETE endpoint**
+
+`DELETE` /actsapi/v1/fileattachment
+
+> Example Request & JSON Input Body
+
+```javascript
+var request = require("request");
+
+var options = { method: 'DELETE',
+  url: 'https://[tenant].actsapi.intelex.com/actsapi/v1/fileattachment',
+  headers: { 'content-type': 'application/json' },
+  body:
+   {
+    [fileAttachmentId1, fileAttachmentId2, fileAttachmentId3....]
+      },
+  json: true };
+
+request(options, function (error, response, body) {
+  if (error) throw new Error(error);
+
+  console.log(body);
+});
+```
+
+```csharp
+
+var client = new RestClient("https://[tenant].actsapi.intelex.com/actsapi/v1/fileattachment");
+var request = new RestRequest(Method.DELETE);
+request.AddHeader("content-type", "application/json");
+request.AddParameter("application/json", "{\r\n    [fileAttachmentId1, fileAttachmentId2, fileAttachmentId3....] \r\n}", ParameterType.RequestBody);
+IRestResponse response = client.Execute(request);
+```
+> Input JSON Body
+
+```json
+
+  {
+    [fileAttachmentId1, fileAttachmentId2, fileAttachmentId3....]
+  }
+
+```
+> Example Response
+
+```json
+{
+  "deletedRowCount": 1,
+  "notFoundCount": 0,
+  "failureCount": 0,
+  "errorMessage" : []
+}
+```
+
+### 12. Operation Table 
 
 This section guides you through the process of removing/deleting the existing records from the Operation table using the designated API endpoint.
 
@@ -666,7 +724,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 12. Regulation Table 
+### 13. Regulation Table 
 
 This section guides you through the process of removing/deleting the existing records from the Regulation table using the designated API endpoint.
 
@@ -720,7 +778,7 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 13. Regulation Attribute Table 
+### 14. Regulation Attribute Table 
 
 This section guides you through the process of removing/deleting the existing records from the Regulation Attribute table using the designated API endpoint.
 
@@ -778,7 +836,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 14. Requirement Table 
+### 15. Requirement Table 
 
 This section guides you through the process of removing/deleting the existing records from the Requirement table using the designated API endpoint.
 
@@ -832,7 +890,7 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 15. Requirement Limit Table 
+### 16. Requirement Limit Table 
 
 This section guides you through the process of removing/deleting the existing records from the Requirement Limit table using the designated API endpoint.
 
@@ -886,7 +944,7 @@ IRestResponse response = client.Execute(request);
 }
 ```
 
-### 16. Requirement Person Table 
+### 17. Requirement Person Table 
 
 This section guides you through the process of removing/deleting the existing records from the Requirement Person table using the designated API endpoint.
 
@@ -944,7 +1002,7 @@ IRestResponse response = client.Execute(request);
 
 ```
 
-### 17. Workorder Table 
+### 18. Workorder Table 
 
 This section guides you through the process of removing/deleting the existing records from the Workorder table using the designated API endpoint.
 
