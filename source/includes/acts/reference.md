@@ -54,7 +54,3 @@ The user authentication endpoint uses a POST to generate the access token [beare
 When we make any new changes to the API, we release new versions. The current version of the ACTS API  is v1 and can be determined with our API base path /actsapi/v1/.
 
 >Example API endpoint : https://[tenant].actsapi.intelex.com/actsapi/v1/[endpoint-name]
-
-### ACTS API Software & Certificate Version Details
- 
-The ACTS API SSL Certification is incompatible with following version of the python 3.10 + . If we use the python version < 3.10 the SSL handshake works for ACTS API.Currently this is considered as one of the limitation.
